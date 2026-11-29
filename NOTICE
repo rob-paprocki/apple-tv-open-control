@@ -1,0 +1,31 @@
+apple-tv-open-control incorporates and builds on the work below. This project's own code is under the MIT License in LICENSE.
+
+== pyatv ==
+
+The protocol behavior in this project follows pyatv (https://github.com/postlund/pyatv), release 0.18.0. pyatv's license follows in full.
+
+# The MIT License (MIT)
+
+Copyright (c) 2020 Pierre Ståhl
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+== Other components ==
+
+Each line gives the component, how this project uses it, and its license. Where a component is not yet vendored or ported, the line says what is planned.
+
+- BouncyCastle.Cryptography 2.7.0: merged into the C# core assembly. MIT License.
+- plc (philanc/plc) v0.5: ChaCha20, Poly1305 and the X25519/Ed25519 field arithmetic vendored into the Lua core (core/lua/atvoc/crypto/plc, record in PLC-SOURCE.md; its SHA-256 file is vendored but unused). MIT License.
+- TweetNaCl: Ed25519 sign and open, hand-ported to Lua for the Lua core. Public domain.
+- RFC 7748, RFC 8032 and RFC 8439 code components: the Python core is written from these RFCs. IETF Trust, Simplified BSD License for code components.
+- python-pure25519 (warner/python-pure25519): optional reference for Ed25519 in the Python core. MIT License.
+- Wycheproof test vectors (Project Wycheproof): test data in vectors/. Apache License 2.0.
+- HomeKit ADK SRP vector: test data in vectors/. Apache License 2.0.
+- ILRepack: build tool only, not shipped. Apache License 2.0.
+- lua-bint (edubart/lua-bint): API reference and test oracle for the Lua big-integer code only. Not vendored. MIT License.
+
+This file will gain the full license text and any copyright line for each component when that component enters the tree.
