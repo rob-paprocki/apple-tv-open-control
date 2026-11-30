@@ -5,7 +5,7 @@ This page covers every error code the drivers report, what each platform shows f
 | Platform | Install guide | Signal and command reference |
 |---|---|---|
 | Crestron SIMPL Windows (SIMPL+) and SIMPL# Pro | [install-crestron-simpl.md](install-crestron-simpl.md#if-something-fails) | [reference/crestron-simpl.md](reference/crestron-simpl.md) |
-| Extron Global Scripter | [install-extron-gs.md](install-extron-gs.md#if-something-fails) | [reference/extron-gs.md](reference/extron-gs.md) |
+| Extron ControlScript | [install-extron-gs.md](install-extron-gs.md#if-something-fails) | [reference/extron-gs.md](reference/extron-gs.md) |
 | Extron Global Configurator Professional (GCP) | [install-extron-gcp.md](install-extron-gcp.md#if-something-fails) | [reference/extron-gcp.md](reference/extron-gcp.md) |
 | Q-SYS | [install-qsys.md](install-qsys.md#if-something-fails) | [reference/qsys.md](reference/qsys.md) |
 | PC pairing tool (`atvoc_pair.py`) | [pairing.md](pairing.md#if-something-fails) | [pairing.md](pairing.md#command-reference) |
@@ -26,14 +26,14 @@ Every driver keeps three things about errors: a code (the number and name in the
 | SIMPL# Pro | `StatusErrorCode` | `StatusLastError` | `StatusText` | The return value of `Execute` |
 | Crestron Home Video Server, AV Framework | No status field. The driver log gets `status: <Name> <text>`, for example `status: AllowAccess Set Allow Access to Everyone on the Same Network`, and `status: None` when it clears | The same log line | `IsConnected` only | Log line `rad <member> <error>` or `attribute <name> <reason>` |
 | Crestron Home Now Playing Extension | The error name in brackets at the end of Info line 2, for example `[allow_access]` | Info line 3 | The Connection row (`Status`) | Log line `now playing: <feature> not accepted: <error>` |
-| Extron Global Scripter | `ErrorCode`, as words: `Allow Access`, `Tvos Too Old` | `LastError` | `StatusText`, `ConnectionState` | Program Log warning `[<Name>] <feature id> rejected: <name>`. `ErrorCode` does not change |
-| Extron GCP | `Error Code`, the same words as Global Scripter | `Device Info` `Last Error` | `Device Info` `Status Text`, `Connection State` | Program log warning, as on Global Scripter |
+| Extron ControlScript | `ErrorCode`, as words: `Allow Access`, `Tvos Too Old` | `LastError` | `StatusText`, `ConnectionState` | Program Log warning `[<Name>] <feature id> rejected: <name>`. `ErrorCode` does not change |
+| Extron GCP | `Error Code`, the same words as ControlScript | `Device Info` `Last Error` | `Device Info` `Status Text`, `Connection State` | Program log warning, as on ControlScript |
 | Q-SYS | `ErrorCode` on the Setup page, as the lowercase name: `allow_access` | `LastError` | `StatusText`, `Status` | `StatusText` shows the error text, for example "Pairing already in progress" |
 | PC pairing tool | The line `<name>: <text>`, for example `pin_rejected: PIN rejected`, and the exit code | The same line | None | The same line |
 
 The text in the table below is the standard text. Some drivers add detail to it. For example, SIMPL+ shows `Update tvOS (15 or later required): this Apple TV reports <version>` and a refused credential import shows `Credential invalid (wrong_protocol)`. Q-SYS can show a shorter form in `LastError`, such as "credential missing". Match on the code or the name.
 
-To turn on more logging: set `Debug_Level` to 1 or 2 on SIMPL+, `Debug = 2` before `Connect()` on Global Scripter, and the `Debug` property to `Basic` on Q-SYS. No driver writes a credential or a PIN to its log.
+To turn on more logging: set `Debug_Level` to 1 or 2 on SIMPL+, `Debug = 2` before `Connect()` on ControlScript, and the `Debug` property to `Basic` on Q-SYS. No driver writes a credential or a PIN to its log.
 
 ## Error table
 
@@ -62,7 +62,7 @@ To turn on more logging: set `Debug_Level` to 1 or 2 on SIMPL+, `Debug = 2` befo
 
 The code as each platform names it. Crestron Home means the Now Playing Extension's Info line 2. The Video Server log and SIMPL# Pro use the name in the SIMPL# column of [reference/crestron-simpl.md](reference/crestron-simpl.md#error-codes), such as `AllowAccess`.
 
-| Error | SIMPL+ `Error_Code` | Crestron Home | Global Scripter `ErrorCode`, GCP `Error Code` | Q-SYS `ErrorCode` | PC tool |
+| Error | SIMPL+ `Error_Code` | Crestron Home | ControlScript `ErrorCode`, GCP `Error Code` | Q-SYS `ErrorCode` | PC tool |
 |---|---|---|---|---|---|
 | `none` | 0 | no bracket | `None` | `none` | none |
 | `pairing_disabled` | 1 | `[pairing_disabled]` | `Pairing Disabled` | `pairing_disabled` | `pairing_disabled: ...`, exit code 4 |
@@ -92,7 +92,7 @@ The steps below name each platform's own signal or setting. "Turn Monitor off an
 | SIMPL+ | Drive the `Monitor` input low, then high. With `Monitor` unwired, load the program again |
 | SIMPL# Pro | Set `AppleTvDevice.Monitor` to false, then true |
 | Crestron Home, AV Framework | Set the `Monitor` attribute off, then on |
-| Global Scripter | `Set('Monitor', 'Off')`, then `Set('Monitor', 'On')` |
+| ControlScript | `Set('Monitor', 'Off')`, then `Set('Monitor', 'On')` |
 | GCP | Send `Monitor` `Off`, then `Monitor` `On` |
 | Q-SYS | Switch **Monitor** on the Setup page off, then on |
 
@@ -128,7 +128,7 @@ On Q-SYS, after **Pair**, `StatusText` shows "Apple TV has pairing disabled" and
 |---|---|
 | SIMPL+ | `Error_Code` 2, `Connected` high, `Now_Playing_Connected` low |
 | Crestron Home | "Control connection is up" shows, "Now Playing connection is up" does not, Info line 2 ends `[allow_access]` |
-| Global Scripter | `ErrorCode` `Allow Access`, `NowPlayingStatus` `Disconnected` |
+| ControlScript | `ErrorCode` `Allow Access`, `NowPlayingStatus` `Disconnected` |
 | GCP | `Connection` `On`, `Now Playing` `Off`, `Error Code` `Allow Access` |
 | Q-SYS | `Connected` lit, `NowPlayingConnected` off, `ErrorCode` `allow_access` |
 | PC tool | `AirPlay: FAILED: allow_access: Set Allow Access to Everyone on the Same Network` from `verify` |
@@ -162,7 +162,7 @@ On the now-playing connection the drivers do not retry by themselves, so they do
 
 **When it appears.** Three credential checks in a row were refused, by `auth_failed` or `allow_access`. The driver stops trying so it does not keep a sleeping Apple TV busy. A refused command in this state also returns `repair_needed`.
 
-**What you see.** SIMPL+ `Connection_State` 9 and `Error_Code` 4. Global Scripter `ConnectionState` `Auth Failed` and `ErrorCode` `Repair Needed`. GCP `Connection State` `Auth Failed` and `Error Code` `Repair Needed`. Q-SYS `Status` `auth_failed` and `ErrorCode` `repair_needed`. Crestron Home: the Connection row shows `auth_failed`. The PC tool's `verify` or `apps` prints `repair_needed: Re-pair needed` with exit code 5.
+**What you see.** SIMPL+ `Connection_State` 9 and `Error_Code` 4. ControlScript `ConnectionState` `Auth Failed` and `ErrorCode` `Repair Needed`. GCP `Connection State` `Auth Failed` and `Error Code` `Repair Needed`. Q-SYS `Status` `auth_failed` and `ErrorCode` `repair_needed`. Crestron Home: the Connection row shows `auth_failed`. The PC tool's `verify` or `apps` prints `repair_needed: Re-pair needed` with exit code 5.
 
 **Fix.**
 
@@ -195,7 +195,7 @@ On the now-playing connection the drivers do not retry by themselves, so they do
 **Fix.**
 
 1. On a PC on the Apple TV's subnet run `python tools\pairing\atvoc_pair.py discover` and note the `companion=` port.
-2. Type it into the driver's Companion port setting: SIMPL+ `Companion_Port`, SIMPL# Pro `CompanionPort`, Crestron Home `CompanionPort`, Global Scripter `IPPort`, Q-SYS `Companion Port`. On GCP set the device's Port field. On Q-SYS the `CompanionPort` control on the Setup page changes it while the design runs.
+2. Type it into the driver's Companion port setting: SIMPL+ `Companion_Port`, SIMPL# Pro `CompanionPort`, Crestron Home `CompanionPort`, ControlScript `IPPort`, Q-SYS `Companion Port`. On GCP set the device's Port field. On Q-SYS the `CompanionPort` control on the Setup page changes it while the design runs.
 3. The Companion port can change when the Apple TV reboots or updates (unmeasured, H-4). Check it again after a tvOS update.
 
 ### `timeout` (7)
@@ -221,7 +221,7 @@ On the now-playing connection the drivers do not retry by themselves, so they do
 
 ### `platform_too_old` (9)
 
-**When it appears.** The code is in the error table for future use. No driver in this release sets it. A controller that cannot run a driver says so in its own words at start-up. For example, Global Scripter logs `atvoc extron-gs: this module needs a Pro xi processor, found ...` or `atvoc extron-gs: runtime probe failed ...`.
+**When it appears.** The code is in the error table for future use. No driver in this release sets it. A controller that cannot run a driver says so in its own words at start-up. For example, ControlScript logs `atvoc extron-gs: this module needs a Pro xi processor, found ...` or `atvoc extron-gs: runtime probe failed ...`.
 
 **Fix.** Nothing to do for this code. For a start-up failure, read your platform guide's loading section and the controller's log.
 
@@ -229,12 +229,12 @@ On the now-playing connection the drivers do not retry by themselves, so they do
 
 **When it appears.** You asked for a speaker change (only, add, remove or volume) and the Apple TV refused it, or the speaker you named is not in the list. The whole speaker feature is unverified on hardware (H-18).
 
-**What you see.** The speaker result status gives the reason: SIMPL+ `Out_Status` (7 device_not_found, 5 not_groupable, 4 add_remove_failed, 6 no_multi_device), Global Scripter `OutputDeviceStatus`, Q-SYS and Crestron Home `OutputStatus`, and on GCP `Last Error` reads `Speaker: Device Not Found` or `Speaker: Not Groupable`.
+**What you see.** The speaker result status gives the reason: SIMPL+ `Out_Status` (7 device_not_found, 5 not_groupable, 4 add_remove_failed, 6 no_multi_device), ControlScript `OutputDeviceStatus`, Q-SYS and Crestron Home `OutputStatus`, and on GCP `Last Error` reads `Speaker: Device Not Found` or `Speaker: Not Groupable`.
 
 **Fix.**
 
 1. Check that the speaker is powered and on the same network as the Apple TV.
-2. Refresh the speaker list: SIMPL+ pulse `Out_Refresh`, Global Scripter `Set('OutputDevice', 'Refresh')`, GCP `Speaker Scan` `Refresh`, Q-SYS `OutputRefresh`, Crestron Home **Refresh speakers**.
+2. Refresh the speaker list: SIMPL+ pulse `Out_Refresh`, ControlScript `Set('OutputDevice', 'Refresh')`, GCP `Speaker Scan` `Refresh`, Q-SYS `OutputRefresh`, Crestron Home **Refresh speakers**.
 3. Pick the speaker again from the refreshed list and retry.
 
 ### `sender_refused` (11)
@@ -247,20 +247,20 @@ On the now-playing connection the drivers do not retry by themselves, so they do
 
 **When it appears.** Two ways:
 
-- As a refused command: seek, shuffle, repeat, speaker and some other commands need the AirPlay now-playing connection, and it is down or turned off. A speaker change while another is still running is also refused. On Global Scripter, `Pair` `Start` while the module is connected returns `not_available` too.
+- As a refused command: seek, shuffle, repeat, speaker and some other commands need the AirPlay now-playing connection, and it is down or turned off. A speaker change while another is still running is also refused. On ControlScript, `Pair` `Start` while the module is connected returns `not_available` too.
 - As the stored code: the Apple TV answered a command with an error.
 
 **Fix.**
 
-1. Check the now-playing connection: SIMPL+ `Now_Playing_Connected`, Global Scripter `NowPlayingStatus`, GCP `Now Playing`, Q-SYS `NowPlayingConnected`, Crestron Home "Now Playing connection is up".
-2. If it is down, check that an AirPlay credential is loaded (SIMPL+ `Paired_AirPlay`, Global Scripter `PairedAirPlay`, GCP `Paired AirPlay`) and that the Now Playing setting is on.
+1. Check the now-playing connection: SIMPL+ `Now_Playing_Connected`, ControlScript `NowPlayingStatus`, GCP `Now Playing`, Q-SYS `NowPlayingConnected`, Crestron Home "Now Playing connection is up".
+2. If it is down, check that an AirPlay credential is loaded (SIMPL+ `Paired_AirPlay`, ControlScript `PairedAirPlay`, GCP `Paired AirPlay`) and that the Now Playing setting is on.
 3. Send the command again once the driver is ready. Some apps do not accept seek, shuffle or repeat at all.
 
 ### `credential_invalid` (13)
 
 **When it appears.** A credential string or the stored credential file does not parse. Usual causes: the string was cut short, the `Companion:` or `AirPlay:` label was pasted with it, or the string went into the wrong field.
 
-**What you see.** A string pasted while a driver runs can be refused without changing the stored code. SIMPL+ logs `Import_Credential$ refused: not an ATVC1. or ATVA1. credential string`, Global Scripter logs `cred.import rejected: credential_invalid`, and Q-SYS shows "Credential invalid" in `StatusText`.
+**What you see.** A string pasted while a driver runs can be refused without changing the stored code. SIMPL+ logs `Import_Credential$ refused: not an ATVC1. or ATVA1. credential string`, ControlScript logs `cred.import rejected: credential_invalid`, and Q-SYS shows "Credential invalid" in `StatusText`.
 
 **Fix.**
 
@@ -286,7 +286,7 @@ On GCP, a drop of the control connection blanks every status, so `Connection Sta
 
 **Fix.**
 
-1. Start pairing again: SIMPL+ pulse `Pair_Start`, Global Scripter or GCP `Pair` `Start`, Q-SYS **Pair** (`PairStart`), Crestron Home type any four digits into **Companion PIN**, PC tool run `pair` again.
+1. Start pairing again: SIMPL+ pulse `Pair_Start`, ControlScript or GCP `Pair` `Start`, Q-SYS **Pair** (`PairStart`), Crestron Home type any four digits into **Companion PIN**, PC tool run `pair` again.
 2. Type the four digits the TV shows now, within about 25 s.
 3. On Crestron Home, type each PIN into the field for the protocol the TV names (**Companion PIN** or **AirPlay PIN**).
 
@@ -297,14 +297,14 @@ On GCP, a drop of the control connection blanks every status, so `Connection Sta
 **Fix.**
 
 1. Note the tvOS build (**Settings > General > About**).
-2. Turn on debug logging, reproduce the problem, and keep the log lines. Global Scripter `Debug = 3` and Q-SYS `Debug` `Wire` add a frame log.
+2. Turn on debug logging, reproduce the problem, and keep the log lines. ControlScript `Debug = 3` and Q-SYS `Debug` `Wire` add a frame log.
 3. Restart the program. If the error comes back, report the lines and the tvOS build.
 
 ### `busy` (17)
 
-**When it appears.** A pairing is running, and you sent another `pair.start` or any other command. The driver refuses the command and keeps the stored code as it was, so no platform shows 17 in its error code. You see it only as a refused command: SIMPL+ console `rejected: Busy`, Global Scripter and GCP log `rejected: busy`, Q-SYS `StatusText` "Pairing already in progress".
+**When it appears.** A pairing is running, and you sent another `pair.start` or any other command. The driver refuses the command and keeps the stored code as it was, so no platform shows 17 in its error code. You see it only as a refused command: SIMPL+ console `rejected: Busy`, ControlScript and GCP log `rejected: busy`, Q-SYS `StatusText` "Pairing already in progress".
 
-**Fix.** Wait for the pairing to end, or cancel it (SIMPL+ `Pair_Cancel`, Global Scripter and GCP `Pair` `Cancel`, Q-SYS `PairCancel`). Then send the command again.
+**Fix.** Wait for the pairing to end, or cancel it (SIMPL+ `Pair_Cancel`, ControlScript and GCP `Pair` `Cancel`, Q-SYS `PairCancel`). Then send the command again.
 
 ## Problems with no error code
 
@@ -360,25 +360,25 @@ If it fails before any PIN appears, it is a network problem: see [`unreachable`]
 
 The remote works, but title, artist and play state stay empty. The remote uses the Companion connection. Now-playing uses a second connection, the AirPlay tunnel, which needs its own credential. Check in this order:
 
-1. **The Now Playing setting is on.** SIMPL+ `Now_Playing` 1, SIMPL# Pro `NowPlaying` true, Crestron Home `NowPlaying` on, Global Scripter `NowPlaying=True`, Q-SYS `Now Playing` on.
-2. **An AirPlay credential is loaded.** The `ATVA1.` string, or a bundle with both credentials. SIMPL+ `Paired_AirPlay`, Global Scripter and Q-SYS `PairedAirPlay`, and GCP `Paired AirPlay` show it.
+1. **The Now Playing setting is on.** SIMPL+ `Now_Playing` 1, SIMPL# Pro `NowPlaying` true, Crestron Home `NowPlaying` on, ControlScript `NowPlaying=True`, Q-SYS `Now Playing` on.
+2. **An AirPlay credential is loaded.** The `ATVA1.` string, or a bundle with both credentials. SIMPL+ `Paired_AirPlay`, ControlScript and Q-SYS `PairedAirPlay`, and GCP `Paired AirPlay` show it.
 3. **Allow Access** is **Everyone on the Same Network**. Otherwise the code is `allow_access`.
 4. **The Apple TV is awake.** The driver closes the now-playing connection when the Apple TV sleeps and opens it again on wake.
 5. **The driver is current.** tvOS 27 sends the playing state only when the controller asks for artwork updates. Every 1.0.0 driver asks for them. If you use an older build, take the current release.
 6. **The app sends data.** Some apps and some phone casts send no title. Try the TV app or Apple Music to compare.
 
-The now-playing connection signal tells steps 1 to 4 apart from steps 5 and 6: SIMPL+ `Now_Playing_Connected`, Global Scripter `NowPlayingStatus`, GCP `Now Playing`, Q-SYS `NowPlayingConnected`, Crestron Home "Now Playing connection is up". Down means one of steps 1 to 4. Up with empty titles means step 5 or 6.
+The now-playing connection signal tells steps 1 to 4 apart from steps 5 and 6: SIMPL+ `Now_Playing_Connected`, ControlScript `NowPlayingStatus`, GCP `Now Playing`, Q-SYS `NowPlayingConnected`, Crestron Home "Now Playing connection is up". Down means one of steps 1 to 4. Up with empty titles means step 5 or 6.
 
 When the position reads 0, the Apple TV did not report a time, which is common for content cast from a phone. The position counts on the Apple TV's own clock, so a wrong controller clock does not change it.
 
 ### Power on ignored right after power off
 
-The Apple TV ignores a wake that comes within about 5 s of a sleep. The drivers allow for it: a `power.on` (SIMPL+ `Power_On`, Crestron Home `PowerOn`, Global Scripter and GCP `Power` `On`, Q-SYS `PowerOn`) sent within 6 s of the driver's own `power.off` waits until the 6 s are up. If the Apple TV hasn't woken 6 s after the wake, the driver sends it once more.
+The Apple TV ignores a wake that comes within about 5 s of a sleep. The drivers allow for it: a `power.on` (SIMPL+ `Power_On`, Crestron Home `PowerOn`, ControlScript and GCP `Power` `On`, Q-SYS `PowerOn`) sent within 6 s of the driver's own `power.off` waits until the 6 s are up. If the Apple TV hasn't woken 6 s after the wake, the driver sends it once more.
 
 If it still stays asleep:
 
 1. Check that the sleep came from this driver. A sleep from the Siri Remote, the Home app or another controller doesn't start the wait, so wait a few seconds yourself.
-2. Wait until the power state reads asleep (SIMPL+ `Is_Asleep` high, Q-SYS `PowerState` `asleep`, Global Scripter and GCP `Power` `Asleep`), then send `power.on` again.
+2. Wait until the power state reads asleep (SIMPL+ `Is_Asleep` high, Q-SYS `PowerState` `asleep`, ControlScript and GCP `Power` `Asleep`), then send `power.on` again.
 
 The driver reads the power state when it connects, so the power state is current from the start on tvOS 27. tvOS 26.5 may not answer that request, and then the power state stays unknown until the Apple TV's next power event.
 
@@ -405,7 +405,7 @@ If the room cannot accept a wake at 3 a.m. after a power cut, turn Monitor off:
 | SIMPL+ | Set the `Monitor_Default` parameter to `0`. You can also wire the `Monitor` input to a room-on signal |
 | SIMPL# Pro | `AppleTvConfig.Monitor = false` |
 | Crestron Home, AV Framework | Set the `Monitor` attribute off |
-| Global Scripter | `Monitor=False` in the constructor. A `Set('Monitor', 'Off')` is not saved across a restart |
+| ControlScript | `Monitor=False` in the constructor. A `Set('Monitor', 'Off')` is not saved across a restart |
 | GCP | Send `Monitor` `Off` at every program start |
 | Q-SYS | Switch **Monitor** on the Setup page off. It is saved with the design |
 

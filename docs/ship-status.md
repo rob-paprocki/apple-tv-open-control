@@ -10,7 +10,7 @@ Every run used the same Apple TV: an AppleTV14,1 on tvOS 27.2.1.
 |---|---|---|
 | Crestron SIMPL, 4-Series (`.clz` and `.usp`) | Yes | An RMC4 on firmware 2.8006, driven from a browser XPanel |
 | Q-SYS plugin (`.qplug`) | Yes, unverified on a Core | Q-SYS Designer 10.5.1 in emulation, talking to the real Apple TV from a PC |
-| Extron Global Scripter module (`.py`) | Yes, on Pro xi processors on firmware 1.8.10 or later | An IPCP Pro PCS1 xi on firmware 1.14 (Python 3.11.8), with a TLP Pro 1025T panel, deployed with the ControlScript Deployment Utility |
+| Extron ControlScript module (`.py`) | Yes, on Pro xi processors on firmware 1.8.10 or later | An IPCP Pro PCS1 xi on firmware 1.14 (Python 3.11.8), with a TLP Pro 1025T panel, deployed with the ControlScript Deployment Utility |
 | Extron GCP driver (`.pkp`) | Yes, as 1.1, on Pro xi processors on firmware 1.8.10 or later | An IPCP Pro PCS1 xi on firmware 1.14 with a TLP Pro 1025T panel, through GCP 3.34.1: remote, power, transport, volume, now playing and AirPlay speakers |
 | Crestron Home (`.pkg`) | No, and not in 1.0 | Nothing yet. It needs a CP4-R running Crestron Home (H-11) |
 | AV Framework (`.zip`) | No, and not in 1.0 | An RMC4 with AV Framework 7.04: the driver imported but didn't load (H-12, below) |
@@ -31,7 +31,7 @@ On 2026-11-28, build 0.2.0-rc.1 reconnected in Designer emulation after the Appl
 
 A Core may behave differently, and none has run the plugin. The open items are Text control persistence and the socket limits (H-14), pairing time on a Core, which has to beat the Apple TV's 30-second idle limit (H-16), and album art on a Core's touch panel (H-21).
 
-## Extron Global Scripter module
+## Extron ControlScript module
 
 The module ran on the PCS1 xi for about 15 minutes. It connected in about 2 seconds, and the main loop never stalled for more than 0.24 seconds. The remote keys, power, transport, volume (set and step) and now playing all worked, through track changes and album picks in Qobuz. In that run the crypto was pure Python, about 2 seconds per 64 KB, and now playing could fall a track behind. The module now uses the processor's OpenSSL, 1.9 to 4.3 ms per 64 KB on the PCS1 xi, and falls back to Python when it isn't there.
 

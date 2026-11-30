@@ -26,7 +26,7 @@ What worked there: the remote keys, power, transport, volume, now-playing text a
 
 Pairing on the processor and speaker grouping haven't run yet, and GCP can't show album art. [Limits and unverified parts](#limits-and-unverified-parts) lists everything still open.
 
-If you can program the processor in Global Scripter instead, the [Global Scripter module](install-extron-gs.md) runs the same core and adds `Refresh Apps`, `Refresh Users` and album art on Dynamic Images (H-20).
+If you can program the processor in ControlScript instead, the [ControlScript module](install-extron-gs.md) runs the same core and adds `Refresh Apps`, `Refresh Users` and album art on Dynamic Images (H-20).
 
 ## Before you start
 
@@ -577,7 +577,7 @@ With Monitor on it holds the connection open, and it sends nothing to an Apple T
 `Volume` and `Navigation` `Volume Up` and `Volume Down` go to the Apple TV, which passes them to the TV or receiver over HDMI-CEC or IR. Check the Apple TV's own volume control setting. `Available` `Volume` is only a hint: the driver sends a volume change either way, and a change can work while it is Off.
 
 **Can GCP show album art?**
-No. It gets the artwork URL as text in `Now Playing Info` `Artwork URL`. The Global Scripter module is built to show art through Dynamic Images, which is unverified (H-20).
+No. It gets the artwork URL as text in `Now Playing Info` `Artwork URL`. The ControlScript module is built to show art through Dynamic Images, which is unverified (H-20).
 
 **Can I control what a phone casts to the Apple TV?**
 `AirPlay Active` and `Now Playing Info` `Sender App` show the cast. Whether transport commands reach the phone's app is unverified (H-17).

@@ -1,11 +1,11 @@
-# Install on Extron Global Scripter
+# Install on Extron ControlScript
 
-This guide takes an Extron programmer from a new Apple TV to a Global Scripter project that controls it and shows what is playing on a TouchLink Pro panel. One Python module, `atvoc_mp_AppleTV_v1_0_0_0.py`, drives one Apple TV per instance. It covers the remote keys, power, transport, now playing with album art, apps and users, the on-screen keyboard, AirPlay speakers and pairing on the processor.
+This guide takes an Extron programmer from a new Apple TV to a ControlScript project that controls it and shows what is playing on a TouchLink Pro panel. One Python module, `atvoc_mp_AppleTV_v1_0_0_0.py`, drives one Apple TV per instance. It covers the remote keys, power, transport, now playing with album art, apps and users, the on-screen keyboard, AirPlay speakers and pairing on the processor.
 
 > [!IMPORTANT]
 > Supported processors: Extron Pro xi processors (the IPCP Pro xi family, including the Q xi models) on ControlScript firmware 1.8.10 or later, which runs Python 3.11.8. So far it has run on an IPCP Pro PCS1 xi running firmware 1.14. On xi firmware 1.0.5 to 1.7.10 (Python 3.5.2) the module still runs, but that firmware isn't supported or tested, and now playing may be slow: when the processor's OpenSSL can't be used, the module decrypts in Python, which took about 2 seconds per 64 KB on a PCS1 xi. Processors that aren't Pro xi, such as the IPCP Pro and IPL Pro models without xi, aren't supported: the module logs one line and stays off.
 
-The module follows the usual Extron device-module pattern: you create an `EthernetClass`, call `Set`, `Update` and `SubscribeStatus`, and read statuses. Every command and status, with its qualifiers and values, is in the [Global Scripter module reference](reference/extron-gs.md).
+The module follows the usual Extron device-module pattern: you create an `EthernetClass`, call `Set`, `Update` and `SubscribeStatus`, and read statuses. Every command and status, with its qualifiers and values, is in the [ControlScript module reference](reference/extron-gs.md).
 
 How far it has been tested:
 
@@ -23,7 +23,7 @@ How far it has been tested:
 | Apple TV | Apple TV HD or Apple TV 4K on tvOS 15 or later. The core was tested on AppleTV14,1 with tvOS 27.2.1 | tvOS below 15 is refused with "Update tvOS" |
 | Control processor | An Extron Pro xi processor (the IPCP Pro xi family, including the Q xi models) on ControlScript firmware 1.8.10 or later. So far it has run on an IPCP Pro PCS1 xi running firmware 1.14. Firmware 1.0.5 to 1.7.10 still runs the module, unsupported, and now playing may be slow there. Read the firmware in Toolbelt | The module checks that `extronlib.Platform()` returns `Pro xi`. On anything else it logs `atvoc extron-gs: this module needs a Pro xi processor, found <platform>` at start-up, `Connect()` returns `'Disabled'`, and every `Set` logs `[<Name>] disabled` and sends nothing |
 | Firmware for album art on a panel | ControlScript xi 1.12 or later | Dynamic Images (`Image` and `ImageSource` in `extronlib.ui`) exist from 1.12 |
-| Global Scripter | Any version that builds Pro xi projects. No version has been tested with this module | To add the module and write `main.py` |
+| ControlScript Deployment Utility (CSDU) | Any version that deploys to Pro xi processors. No version has been tested with this module | To certify and deploy the project |
 | GUI Designer | 1.28.0 or later for a Dynamic Image object | Only for album art on a panel |
 | A Windows PC with Python | Python 3.11 or later for the PC pairing tool, `tools/pairing/atvoc_pair.py` | The tested way to pair, the only way to get a `Speakers` string, and the way to find the Companion port that pairing on the processor needs |
 | A fixed IP address for the Apple TV | A DHCP reservation or a static address | The module does no Bonjour browsing. You give it the address |
@@ -156,7 +156,7 @@ The module can pair by itself. Pairing runs on the processor in small slices, so
 Two limits apply before you start:
 
 - **Pairing needs the Companion port.** With no credential stored, the module stays `Unconfigured` and sends no discovery query, so it does not know the port. With the default `IPPort=0` on a new install, `Pair` `Start` fails with `ErrorCode` `Port Unknown` and no PIN appears. Run `python tools\pairing\atvoc_pair.py discover` on a PC first, and set `IPPort` to the `companion=` port it prints. A unit that has connected before also has the port saved from that discovery.
-- **Pairing works only while the module is not connected.** `Pair` `Start` is accepted when `ConnectionState` reads `Unconfigured`, `Idle`, `Standby`, `Backoff` or `Auth Failed`. In `Resolving`, `Connecting`, `Verifying`, `Session` or `Ready` it is refused, `ErrorCode` does not change, and the Program Log shows `[Lounge] pair.start rejected: not_available`. On Global Scripter `Pair` takes no `Protocol`, so you cannot pair AirPlay alone. To pair again a unit that is connected, or to add AirPlay later, use Path A (`pair --airplay-only --out <file>` adds AirPlay to an existing bundle; see [Pair an Apple TV](pairing.md)) and send the new string with `ImportCredential`.
+- **Pairing works only while the module is not connected.** `Pair` `Start` is accepted when `ConnectionState` reads `Unconfigured`, `Idle`, `Standby`, `Backoff` or `Auth Failed`. In `Resolving`, `Connecting`, `Verifying`, `Session` or `Ready` it is refused, `ErrorCode` does not change, and the Program Log shows `[Lounge] pair.start rejected: not_available`. On ControlScript `Pair` takes no `Protocol`, so you cannot pair AirPlay alone. To pair again a unit that is connected, or to add AirPlay later, use Path A (`pair --airplay-only --out <file>` adds AirPlay to an existing bundle; see [Pair an Apple TV](pairing.md)) and send the new string with `ImportCredential`.
 
 Steps:
 
@@ -194,14 +194,16 @@ If the start-up probe found a missing Python piece (see [Python 3.5 and 3.11 fir
 
 ### Get the module file
 
-The Global Scripter zip, `apple-tv-open-control-1.0.0-extron-gs.zip` on the [1.0.0 release](https://github.com/rob-paprocki/apple-tv-open-control/releases/tag/v1.0.0), holds `atvoc_mp_AppleTV_v1_0_0_0.py`: one file of about 10,000 lines that joins the Python core and the Extron layer. Unzip it and use the file as it is.
+The ControlScript zip, `apple-tv-open-control-1.0.0-extron-gs.zip` on the [1.0.0 release](https://github.com/rob-paprocki/apple-tv-open-control/releases/tag/v1.0.0), holds `atvoc_mp_AppleTV_v1_0_0_0.py`: one file of about 10,000 lines that joins the Python core and the Extron layer. Unzip it and use the file as it is.
 
 ### Add the module to the project
 
-1. Open your project in Global Scripter, or create a new project for your Pro xi processor.
-2. Copy `atvoc_mp_AppleTV_v1_0_0_0.py` into the project's `modules/device` folder. Create the folder if the project has none. The folder path has to match the import line, `modules.device`.
+A ControlScript project is a folder that CSDU deploys: a `project.json` descriptor, your code in `src/` with `main.py` as the entry file, and the `layout`, `rfile`, `ir` and `sound` folders the descriptor names.
 
-<!-- SCREENSHOT: Global Scripter project tree with atvoc_mp_AppleTV_v1_0_0_0.py under modules/device -->
+1. Use your project folder, or make a new one for your Pro xi processor.
+2. Copy `atvoc_mp_AppleTV_v1_0_0_0.py` into the project's `src/modules/device` folder. Create the folder if the project has none. The folder path has to match the import line, `modules.device`.
+
+<!-- SCREENSHOT: the project folder with atvoc_mp_AppleTV_v1_0_0_0.py under src/modules/device -->
 
 3. Keep the file name exactly as it is. The version is part of the name, and your import line names it.
 
@@ -212,9 +214,9 @@ The module reads the processor's IP address and firmware through the device alia
 - the IP address goes into the artwork URL that panels load;
 - the firmware version goes into the start-up line in the Program Log.
 
-In the project's system configuration, give the control processor the alias `Processor`. If you use another alias, set `ArtworkHost` to the processor's address yourself. Without either, artwork URLs stay empty and the Program Log shows `artwork URL unavailable: no processor address (set ArtworkHost)`.
+In `project.json`, give the control processor the alias `Processor`: set `"alias": "Processor"` on its entry under `devices`, and `"primary_device_alias": "Processor"` under `system`. If you use another alias, set `ArtworkHost` to the processor's address yourself. Without either, artwork URLs stay empty and the Program Log shows `artwork URL unavailable: no processor address (set ArtworkHost)`.
 
-<!-- SCREENSHOT: Global Scripter system configuration with the processor's device alias set to Processor -->
+<!-- SCREENSHOT: project.json with the processor's alias set to Processor -->
 
 ### Write `main.py`
 
@@ -256,13 +258,13 @@ Four rules apply to every project:
 
 [Worked examples](#worked-examples) has a complete `main.py` with panel buttons and now-playing feedback.
 
-### Build and upload
+### Certify and deploy
 
-1. Build the project in Global Scripter and upload it to the processor.
+1. Open the project folder in CSDU, certify it, and deploy it to the processor. CSDU deploys only a certified project. A certified user certifies it once, which adds `certification.dat` to the folder, and after that anyone can deploy it.
 
-<!-- SCREENSHOT: Global Scripter build and upload step for the project -->
+<!-- SCREENSHOT: CSDU certifying and deploying the project -->
 
-2. Open the processor's Program Log (from Global Scripter or Toolbelt). At start-up the module writes one info line like this:
+2. Open the processor's Program Log in Toolbelt. At start-up the module writes one info line like this:
 
    ```
    atvoc extron-gs: Python 3.11.8, extronlib 1.x, firmware 1.x
@@ -349,9 +351,9 @@ A refused import does not change `ErrorCode`, so watch the Program Log:
 
 `ErrorCode` `Credential Invalid` means something else: the stored credential file in the `RFile` store is damaged.
 
-**`RFile` pre-seed.** The module stores its credentials in an `RFile` called `atvoc_<Name>.json`, and the file holds exactly the JSON that the PC tool writes to `pairing-bundle.json`. Extron's `RFile` documentation says a Global Scripter project can upload `RFile` files as initial values. So you can rename `pairing-bundle.json` to `atvoc_Lounge.json` (for `Name='Lounge'`) and add it to the project's `RFile` files. With more than one Apple TV, pre-seed one bundle per Apple TV, each named for its instance (`atvoc_Lounge.json`, `atvoc_Bar.json`). If you ran the tool's `speakers` command on the bundle, the speaker list comes along and you can leave `Speakers=None`. This route has not been run on a processor (H-13).
+**`RFile` pre-seed.** The module stores its credentials in an `RFile` called `atvoc_<Name>.json`, and the file holds exactly the JSON that the PC tool writes to `pairing-bundle.json`. Extron's `RFile` documentation says a ControlScript project can upload `RFile` files as initial values. So you can rename `pairing-bundle.json` to `atvoc_Lounge.json` (for `Name='Lounge'`) and put it in the project's `rfile` folder, which CSDU deploys with the code. With more than one Apple TV, pre-seed one bundle per Apple TV, each named for its instance (`atvoc_Lounge.json`, `atvoc_Bar.json`). If you ran the tool's `speakers` command on the bundle, the speaker list comes along and you can leave `Speakers=None`. This route has not been run on a processor (H-13).
 
-<!-- SCREENSHOT: Global Scripter project with atvoc_Lounge.json added as an RFile -->
+<!-- SCREENSHOT: the project's rfile folder with atvoc_Lounge.json -->
 
 ### Monitor and waking the Apple TV
 
@@ -510,7 +512,7 @@ Nothing in this module has run on an Extron processor yet. These checks are stil
 - **H-20**: Dynamic Images on ControlScript xi 1.12: who fetches the URL, the processor-hosted listener as an image source, HTTPS from Apple's servers, and size limits.
 - **Python 3.5.2**: the module passes the 3.5 syntax checks, but the test suites have not run on a real 3.5 interpreter (Q27).
 
-In the table, **Y** means the feature works on this surface, **Y?** means it is there but the platform side is unverified, and **C** means Global Scripter has no way to show it.
+In the table, **Y** means the feature works on this surface, **Y?** means it is there but the platform side is unverified, and **C** means ControlScript has no way to show it.
 
 <!-- BEGIN GENERATED limits -->
 | Surface | Feature | Name | Support | Reason | H-n |
@@ -626,7 +628,7 @@ One info line has no prefix: `udp source port <n>`, logged once when the first d
 
 ## Reference
 
-The [Global Scripter module reference](reference/extron-gs.md) lists all commands and statuses with their qualifiers and values, and how to call each kind.
+The [ControlScript module reference](reference/extron-gs.md) lists all commands and statuses with their qualifiers and values, and how to call each kind.
 
 The ones most projects use:
 
@@ -1005,7 +1007,7 @@ The connection runs in the background after a random 0 to 10 s delay. Watch `Con
 Look in the Program Log. `ignored: not connected` means `Connect()` has not run yet. `bad value` means the value is not in the list. `rejected: <reason>` means the Apple TV side refused, with the reason.
 
 **Can I use numbers for enum values, as on other platforms?**
-No. On Global Scripter, enum values go in and come out as words, such as `'Playing'` or `'Wait Companion Pin'`. The numbers in the reference tables belong to other platforms.
+No. On ControlScript, enum values go in and come out as words, such as `'Playing'` or `'Wait Companion Pin'`. The numbers in the reference tables belong to other platforms.
 
 **Can one processor run several Apple TVs?**
 Yes. One `EthernetClass` per Apple TV, each with its own `Name`. See [Multiple Apple TVs](#multiple-apple-tvs).

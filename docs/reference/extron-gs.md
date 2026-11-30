@@ -1,11 +1,11 @@
-# Extron Global Scripter module reference
+# Extron ControlScript module reference
 
-Every command and status of the Global Scripter module `atvoc_mp_AppleTV_v1_0_0_0.py`, and how to call them from `main.py`. The tables under [Commands and statuses](#commands-and-statuses) are generated from the feature registry the drivers are built from.
+Every command and status of the ControlScript module `atvoc_mp_AppleTV_v1_0_0_0.py`, and how to call them from `main.py`. The tables under [Commands and statuses](#commands-and-statuses) are generated from the feature registry the drivers are built from.
 
 > [!IMPORTANT]
 > Supported processors: Extron Pro xi processors (the IPCP Pro xi family, including the Q xi models) on ControlScript firmware 1.8.10 or later, which runs Python 3.11.8. So far it has run on an IPCP Pro PCS1 xi running firmware 1.14. On xi firmware 1.0.5 to 1.7.10 (Python 3.5.2) the module still runs, but that firmware isn't supported or tested, and now playing may be slow: when the processor's OpenSSL can't be used, the module decrypts in Python, which took about 2 seconds per 64 KB on a PCS1 xi. Processors that aren't Pro xi, such as the IPCP Pro and IPL Pro models without xi, aren't supported: the module logs one line and stays off.
 
-For installing, pairing and worked examples, read [Install on Extron Global Scripter](../install-extron-gs.md) first.
+For installing, pairing and worked examples, read [Install on Extron ControlScript](../install-extron-gs.md) first.
 
 ## How to call Set
 
@@ -49,7 +49,7 @@ About `Action`:
 - `Press` sends the key down and `Release` sends it up. Pair them with a panel button's `Pressed` and `Released` events to get the same hold behaviour as the Siri Remote.
 - `Hold` holds the key for 1 second, then releases it. `Double Tap` taps it twice. Both work only on `Up`, `Down`, `Left`, `Right`, `Select`, `Menu` and `Home`; on another key the module logs `Navigation cannot hold Guide` (or the key you sent).
 - `VolumeStep` and `Transport` `Play/Pause` take `Tap`, `Press` or `Release` only.
-- In the tables, the "key" rows list the action codes `0` to `4` that other platforms use. On Global Scripter you send the words above.
+- In the tables, the "key" rows list the action codes `0` to `4` that other platforms use. On ControlScript you send the words above.
 
 ### Examples of every kind
 
@@ -107,7 +107,7 @@ device.ReadStatus(command, qualifier=None)
 | Decimal seconds | `float`; `-1.0` means unknown, `0.0` means nothing playing | `Position`, `Duration`, `Remaining` |
 | Text | `str`, empty when unknown | All the others |
 
-The numbers in the generated tables are the codes other platforms use. Global Scripter turns them into the words below.
+The numbers in the generated tables are the codes other platforms use. ControlScript turns them into the words below.
 
 ### Status words
 
@@ -169,7 +169,7 @@ lounge.SubscribeStatus('Available', {'Command': 'Seek'}, show_seek_allowed)
 lounge.SubscribeStatus('OutputDeviceVolume', {'Device': 'Kitchen'}, show_kitchen_volume)
 ```
 
-When a list gets shorter, the indexes past its new end are set to empty text. The user list carries names only. No Global Scripter status carries the account IDs that `SwitchUser` takes, and the PC pairing tool does not print them, so this guide names no source for them. Use `SwitchUser` only if you already know an account ID. `out.count` has no status of its own: count the non-empty `OutputDeviceList` entries.
+When a list gets shorter, the indexes past its new end are set to empty text. The user list carries names only. No ControlScript status carries the account IDs that `SwitchUser` takes, and the PC pairing tool does not print them, so this guide names no source for them. Use `SwitchUser` only if you already know an account ID. `out.count` has no status of its own: count the non-empty `OutputDeviceList` entries.
 
 ## Commands and statuses
 
@@ -180,7 +180,7 @@ Read the columns this way. **Name on that surface** is what you pass to `Set`, `
 | `KeyboardText/Set`, `KeyboardText/Append` | `Set('KeyboardText', text, {'Mode': 'Append'})`. The text is the value and `Set` or `Append` is the `Mode` qualifier |
 | `Available/Play` and the other `Available` rows | `SubscribeStatus('Available', {'Command': 'Play'}, callback)` |
 
-So `Set('KeyboardText', 'Append')` would put the word `Append` in the text field. "Through `Navigation`" means the `Action` qualifier of `Navigation` (`Hold` or `Double Tap`). **Type and values** gives the codes that other platforms use; on Global Scripter you send and receive the words from [How to call Set](#how-to-call-set) and [Status words](#status-words).
+So `Set('KeyboardText', 'Append')` would put the word `Append` in the text field. "Through `Navigation`" means the `Action` qualifier of `Navigation` (`Hold` or `Double Tap`). **Type and values** gives the codes that other platforms use; on ControlScript you send and receive the words from [How to call Set](#how-to-call-set) and [Status words](#status-words).
 
 <!-- BEGIN GENERATED reference -->
 Support codes: **Y** supported; **Y?** supported, but the platform mechanism is unverified (a named H-test); **C** platform ceiling: no surface exists; **U** artwork URL as text only; **U?** artwork URL as text, with an image only if a named H-test passes; **S** static list fixed at package build.
@@ -325,7 +325,7 @@ Support codes: **Y** supported; **Y?** supported, but the platform mechanism is 
 
 ## Settings
 
-The two rows of kind "setting" in the table are constructor arguments on Global Scripter:
+The two rows of kind "setting" in the table are constructor arguments on ControlScript:
 
 ```python
 lounge = atv.EthernetClass('192.168.100.50', Name='Lounge',

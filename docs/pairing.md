@@ -9,7 +9,7 @@ The tool's short reference, `tools/pairing/README.md`, is in the same zip. Each 
 | Platform | Install guide | Signal reference |
 |---|---|---|
 | Crestron SIMPL Windows (SIMPL+) and SIMPL# Pro | [install-crestron-simpl.md](install-crestron-simpl.md) | [reference/crestron-simpl.md](reference/crestron-simpl.md) |
-| Extron Global Scripter | [install-extron-gs.md](install-extron-gs.md) | [reference/extron-gs.md](reference/extron-gs.md) |
+| Extron ControlScript | [install-extron-gs.md](install-extron-gs.md) | [reference/extron-gs.md](reference/extron-gs.md) |
 | Extron Global Configurator Professional (GCP) | [install-extron-gcp.md](install-extron-gcp.md) | [reference/extron-gcp.md](reference/extron-gcp.md) |
 | Q-SYS | [install-qsys.md](install-qsys.md) | [reference/qsys.md](reference/qsys.md) |
 
@@ -408,20 +408,20 @@ Use one of the routes in this table. Each platform's install guide has the full 
 | SIMPL+ module | `Import_Credential$`, one string at a time, while the program runs | `\user\atvoc\<Instance_Name>.json` by SFTP, then restart the program | In the file only | Unverified on a processor (H-10) |
 | SIMPL# Pro | `AppleTvDevice.ImportCredential(string)`, one string at a time (feature `cred.import`) | `\user\atvoc\<InstanceName>.json` | In the file only | Unverified on a processor (H-10) |
 | Crestron Home Video Server, AV Framework | The attributes **Companion credential** (`CompanionCredential`) and **AirPlay credential** (`AirPlayCredential`) | `/user/Data/ThirdParty/AppleTvOpenControl/` by SFTP. Any name ending in `.json`. The driver uses the file whose `device.host` matches its address | Yes | Unverified (H-11 on Home, H-12 on AV Framework) |
-| Extron Global Scripter | `Set('ImportCredential', '<string>')`, after `Connect()` | An `RFile` named `atvoc_<Name>.json` in the project. `<Name>` is the `Name` setting (or `Hostname` when `Name` is empty) with every character other than A to Z, a to z, 0 to 9, `_` and `-` turned into `_`, so `Living Room` needs `atvoc_Living_Room.json`. A `CredentialFile` setting replaces the whole name, cleaned the same way, with `.json` added | Yes, with a protocol qualifier | `ImportCredential` has run on the Global Scripter test rig. The `RFile` pre-seed is unverified (H-13) |
+| Extron ControlScript | `Set('ImportCredential', '<string>')`, after `Connect()` | An `RFile` named `atvoc_<Name>.json` in the project. `<Name>` is the `Name` setting (or `Hostname` when `Name` is empty) with every character other than A to Z, a to z, 0 to 9, `_` and `-` turned into `_`, so `Living Room` needs `atvoc_Living_Room.json`. A `CredentialFile` setting replaces the whole name, cleaned the same way, with `.json` added | Yes, with a protocol qualifier | `ImportCredential` has run on the ControlScript test rig. The `RFile` pre-seed is unverified (H-13) |
 | Extron GCP | The `Import Credential` command, one string at a time | Not offered. The driver writes `atvoc_<address>.json` itself | Yes | Import from a panel button ran on a PCS1 xi. Whether the file survives a processor reboot is unmeasured |
 | Q-SYS | The Text controls **Companion** (`CompanionCredential`) and **AirPlay** (`AirPlayCredential`) on the plugin's Setup page, under CREDENTIALS | Not offered | Yes | Pasting in Designer is tested. Whether strings written on a running Core survive a reboot is H-14 |
 
 Links to each step list:
 
 - SIMPL+ and SIMPL# Pro: [Load the credentials](install-crestron-simpl.md#load-the-credentials)
-- Global Scripter: [Load the credentials](install-extron-gs.md#load-the-credentials)
+- ControlScript: [Load the credentials](install-extron-gs.md#load-the-credentials)
 - GCP: [Load the credentials](install-extron-gcp.md#load-the-credentials)
 - Q-SYS: [Paste the credentials](install-qsys.md#paste-the-credentials)
 
 When you copy the bundle file to a processor, rename it to the file name that platform expects.
 
-After you load the credentials, the driver's paired signals go high (for example `Paired_Companion` and `Paired_AirPlay` on SIMPL+, `PairedCompanion` and `PairedAirPlay` on Q-SYS and Global Scripter), and the driver connects.
+After you load the credentials, the driver's paired signals go high (for example `Paired_Companion` and `Paired_AirPlay` on SIMPL+, `PairedCompanion` and `PairedAirPlay` on Q-SYS and ControlScript), and the driver connects.
 
 ## The Speakers string
 
@@ -444,11 +444,11 @@ Paste the whole string, without the `Speakers: ` label, into the platform's spea
 | SIMPL# Pro | `AppleTvConfig.Speakers` |
 | Crestron Home | The `Speakers` attribute on the Video Server |
 | AV Framework | None. AV Framework has no Extension driver, so it has no speaker controls |
-| Global Scripter | The `Speakers` constructor setting |
+| ControlScript | The `Speakers` constructor setting |
 | GCP | The `Speakers` command |
 | Q-SYS | The `Speakers` property. Designer hides it while `Now Playing` is off |
 
-A driver that loads a bundle file reads the file's `speakers` member when its speaker setting is empty. This covers SIMPL+, SIMPL# Pro, Crestron Home and Global Scripter. Q-SYS takes no bundle file, so on Q-SYS only the `Speakers` property counts. A driver's own speaker scan, where it has one, adds to the pasted list and never replaces it.
+A driver that loads a bundle file reads the file's `speakers` member when its speaker setting is empty. This covers SIMPL+, SIMPL# Pro, Crestron Home and ControlScript. Q-SYS takes no bundle file, so on Q-SYS only the `Speakers` property counts. A driver's own speaker scan, where it has one, adds to the pasted list and never replaces it.
 
 If the string is longer than 255 characters, the tool warns:
 
@@ -467,7 +467,7 @@ Every platform can also pair by itself, with the PIN typed into the controller. 
 | SIMPL+ | `Pair_Start` | `Pair_PIN$` | `PIN_Requested`, `Paired_Companion`, `Paired_AirPlay` | H-10, H-6 |
 | SIMPL# Pro | `AppleTvDevice.StartPairing()` | `AppleTvDevice.SubmitPin(string)` | `PairState`, `PairPinRequested` through the `StateChanged` event | H-10, H-6 |
 | Crestron Home, AV Framework | Starts by itself with no Companion credential | **Companion PIN** (`CompanionPIN`), **AirPlay PIN** (`AirPlayPIN`) | The driver log | H-11, H-12 |
-| Global Scripter | `Pair` `Start` | `PairPIN` | `PairingStatus`, `PINRequested`, `PairedCompanion`, `PairedAirPlay` | H-6, H-13 |
+| ControlScript | `Pair` `Start` | `PairPIN` | `PairingStatus`, `PINRequested`, `PairedCompanion`, `PairedAirPlay` | H-6, H-13 |
 | GCP | `Pair` `Start` | `PIN` | `Pairing`, `Paired` `Companion`. A GCP text command sends the text you configured, so this is hard to use | H-13 |
 | Q-SYS | **Pair** (`PairStart`) | **PIN** (`PairPIN`) | `PairStatus`, `PINRequested`, `PairBusy` | H-16, H-6 |
 
@@ -640,7 +640,7 @@ The full signal list is in [reference/crestron-simpl.md](reference/crestron-simp
 | H-8 | The empty Pair-Verify reply under each Allow Access setting, and two sessions from one paired identity | Set Allow Access to Everyone on the Same Network. Pair each controller on its own |
 | H-10 | SIMPL+ string lengths and the `\user` file on a 4-Series processor | Use the bundle file if a pasted string is cut short |
 | H-11, H-12 | Crestron Home and AV Framework attribute lengths, the PIN fields and the file path | Use the compact strings, or the SIMPL route on AV Framework |
-| H-13 | Extron `RFile` from Global Scripter and GCP, and GCP text lengths | Use `ImportCredential` on Global Scripter |
+| H-13 | Extron `RFile` from ControlScript and GCP, and GCP text lengths | Use `ImportCredential` on ControlScript |
 | H-15 | Several Apple TVs on one processor | Pairing is per Apple TV and is not affected |
 | H-16 | Q-SYS pairing on a real Core | Pair with the PC tool if it fails |
 | H-18 | AirPlay speakers on every platform, including the pasted list, and the tool's own `speakers` scan against real speakers | The Speakers string may be incomplete, or may not work on a platform yet |
