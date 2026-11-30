@@ -9,7 +9,7 @@ This guide takes you from a new Apple TV to a working program on a Crestron 4-Se
 
 One module, or one `AppleTvDevice` object, drives one Apple TV. Every signal, with its type and values, is in the [SIMPL reference](reference/crestron-simpl.md). That page also documents the SIMPL# Pro API.
 
-Where this stands: the module compiles with the SIMPL+ compiler (SPlusCC) and the library passes its test suite on a PC. It has also run on an RMC4 (firmware 2.8006) against a real Apple TV: power, navigation, now playing and album art worked from a browser XPanel. [Ship status](ship-status.md) has the details. The formal H-10 checks, such as the power cycle and the cable pull, haven't run yet. Each untested part carries its H-number here and in [Limits and unverified parts](#limits-and-unverified-parts).
+Where this stands: the module compiles with the SIMPL+ compiler (SPlusCC) and the library passes its test suite on a PC. It has also run on an RMC4 (firmware 2.8006) against a real Apple TV: power, navigation, now playing and album art worked from a browser XPanel. It has also run with a physical TSW-1070 panel. [Ship status](ship-status.md) has the details. The formal H-10 checks, such as the power cycle and the cable pull, haven't run yet. Each untested part carries its H-number here and in [Limits and unverified parts](#limits-and-unverified-parts).
 
 ## What it looks like
 

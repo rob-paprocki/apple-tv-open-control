@@ -8,7 +8,7 @@ Every run used the same Apple TV: an AppleTV14,1 on tvOS 27.2.1.
 
 | Platform | Ready to ship | What it has run on |
 |---|---|---|
-| Crestron SIMPL, 4-Series (`.clz` and `.usp`) | Yes | An RMC4 on firmware 2.8006, driven from a browser XPanel |
+| Crestron SIMPL, 4-Series (`.clz` and `.usp`) | Yes | An RMC4 on firmware 2.8006, driven from a browser XPanel, Crestron Virtual Panel and a TSW-1070 panel |
 | Q-SYS plugin (`.qplug`) | Yes, unverified on a Core | Q-SYS Designer 10.5.1 in emulation, talking to the real Apple TV from a PC |
 | Extron ControlScript module (`.py`) | Yes, on Pro xi processors on firmware 1.8.10 or later | An IPCP Pro PCS1 xi on firmware 1.14 (Python 3.11.8), with a TLP Pro 1025T panel, deployed with the ControlScript Deployment Utility |
 | Extron GCP driver (`.pkp`) | Yes, as 1.1, on Pro xi processors on firmware 1.8.10 or later | An IPCP Pro PCS1 xi on firmware 1.14 with a TLP Pro 1025T panel, through GCP 3.34.1: remote, power, transport, volume, now playing and AirPlay speakers |
@@ -19,7 +19,7 @@ Every run used the same Apple TV: an AppleTV14,1 on tvOS 27.2.1.
 
 On the RMC4 the module paired from a PC credential file in `\user` (path A in the [install guide](install-crestron-simpl.md)). Power, navigation and now-playing feedback worked from the XPanel. Album art reached the panel both ways: from the module's own server on `Artwork_Port` and through the processor's HTTPS web server on `Artwork_Cws_Path$`.
 
-On 2026-11-28 the current module and library ran on the same RMC4 from Crestron Virtual Panel: the remote, power feedback, now playing with cover art, and play and pause. `Pair_Start` made the Apple TV show its PIN, and `Pair_Cancel` brought the module back to Ready on its stored pairing. The Apple TV had moved to a new address since 11-21, so the program needed a new `Host` and a reload. Give the Apple TV a DHCP reservation.
+On 2026-11-28 the current module and library ran on the same RMC4 from Crestron Virtual Panel: the remote, power feedback, now playing with cover art, and play and pause. `Pair_Start` made the Apple TV show its PIN, and `Pair_Cancel` brought the module back to Ready on its stored pairing. The Apple TV had moved to a new address since 11-21, so the program needed a new `Host` and a reload. Give the Apple TV a DHCP reservation. The module has also run on the RMC4 with a physical TSW-1070 panel.
 
 Not run yet: the power cycle and the cable pull (H-10), a complete pairing on the processor (path B), AirPlay speakers (H-18) and a TSW panel showing the art (H-23).
 

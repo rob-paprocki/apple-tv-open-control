@@ -64,7 +64,7 @@ Everything is on the [1.0.0 release page](https://github.com/rob-paprocki/apple-
 - Monitor is on by default, so the driver stays connected and feedback is always live. After a power cut or a reboot that can wake the Apple TV, and the TV with it over HDMI-CEC. If that's a problem in the room, turn Monitor off; each install guide shows how.
 - Put the controller and the Apple TV on the same subnet. Across subnets you type the port by hand, as the guides explain.
 - Below tvOS 15 the driver won't connect and shows `Update tvOS (15 or later required)`.
-- Tested so far: the SIMPL module on a Crestron RMC4, the ControlScript and GCP drivers on an Extron PCS1 xi with a TLP Pro 1025T, and the Q-SYS plugin in Designer's emulation, all against one Apple TV 4K on tvOS 27.2.1. Nothing has run on a Q-SYS Core or a TSW panel yet. The guides mark those parts unverified, and [ship status](docs/ship-status.md) has the details.
+- Tested so far: the SIMPL module on a Crestron RMC4 with a TSW-1070 panel, the ControlScript and GCP drivers on an Extron PCS1 xi with a TLP Pro 1025T, and the Q-SYS plugin in Designer's emulation, all against one Apple TV 4K on tvOS 27.2.1. Nothing has run on a Q-SYS Core yet. The guides mark the untested parts unverified, and [ship status](docs/ship-status.md) has the details.
 
 ## All the documentation
 
